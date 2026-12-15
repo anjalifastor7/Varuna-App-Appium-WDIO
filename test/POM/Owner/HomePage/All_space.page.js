@@ -1,14 +1,26 @@
-import { loginToVaruna, selectOrganization } from '../helpers/auth.js';
+import BasePage from '../../base.page.js';
+class AllSpacePage_O extends BasePage {
 
-describe('Varuna Meetings Module', () => {
+    // Locators
+    // get allSpacesTitle() {
+    //     return $('YOUR_ALL_SPACES_TITLE_LOCATOR');
+    // }
+    async verifyAllSpacesPage2() {
+    return await this.isDisplayed(this.allSpacesTitle);
+   }
 
-    before(async () => {
-        await loginToVaruna();
-        await selectOrganization('member');
-    });
+    // get createSpaceButton() {
+    //     return $('YOUR_CREATE_SPACE_LOCATOR');
+    // }
 
-    it('should verify Meetings module', async () => {
-        // Your Meetings test steps
-    });
+    // // Actions
+    // async verifyAllSpacesPage() {
+    //     return await this.isDisplayed(this.allSpacesTitle);
+    // }
 
-});
+    // async clickCreateSpace() {
+    //     await this.click(this.createSpaceButton);
+    // }
+}
+
+export default new AllSpacePage_O();

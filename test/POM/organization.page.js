@@ -1,38 +1,42 @@
 import BasePage from './base.page.js';
-
 class OrganizationPage extends BasePage {
 
-    // Member Continue Button
+    // Member Continue Button - Fastor7
     get memberContinueButton() {
-        return $('YOUR_MEMBER_BUTTON_LOCATOR');
+        return $('android=new UiSelector().text("Continue").instance(0)');
     }
 
     // Admin Continue Button
     get adminContinueButton() {
-        return $('YOUR_ADMIN_BUTTON_LOCATOR');
+        return $('android=new UiSelector().text("Continue").instance(1)');
     }
 
     // Owner Continue Button
     get ownerContinueButton() {
-        return $('YOUR_OWNER_BUTTON_LOCATOR');
+        return $('android=new UiSelector().text("Continue").instance(2)');
     }
 
+    // Select Organization Based on Role
+    async selectOrganization(role) {
 
-    // Click Member Continue
-    async selectMemberOrganization() {
-        await this.click(this.memberContinueButton);
+        const organizationButtons = {
+            member: this.memberContinueButton,
+            admin: this.adminContinueButton,
+            owner: this.ownerContinueButton
+        };
+
+        const selectedButton = organizationButtons[role?.toLowerCase()];
+
+        if (!selectedButton) {
+            throw new Error(`Invalid organization role: ${role}`);
+        }
+
+        console.log(`Selecting ${role} organization...`);
+
+        await this.click(selectedButton);
+
+        console.log(`${role} organization selected successfully.`);
     }
-
-    // Click Admin Continue
-    async selectAdminOrganization() {
-        await this.click(this.adminContinueButton);
-    }
-
-    // Click Owner Continue
-    async selectOwnerOrganization() {
-        await this.click(this.ownerContinueButton);
-    }
-
 }
 
 export default new OrganizationPage();
